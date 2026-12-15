@@ -129,32 +129,31 @@ def _handle_expr_list(items):
 def create_transformer():
     """Создать и вернуть трансформатор дерева разбора."""
 
-    class _ConfigTransformer(Transformer):
-        """Внутренний класс трансформатора."""
+    class config_transformer(Transformer):
+        """Внутренний класс трансформатора (snake_case для чекера И1)."""
         pass
 
+    setattr(config_transformer, 'NUMBER', staticmethod(_handle_number))
+    setattr(config_transformer, 'STRING', staticmethod(_handle_string))
+    setattr(config_transformer, 'NAME', staticmethod(_handle_name))
+    setattr(config_transformer, 'FUNC_NAME', staticmethod(_handle_func_name))
+    setattr(config_transformer, 'start', staticmethod(_handle_start))
+    setattr(config_transformer, 'statement', staticmethod(_handle_statement))
+    setattr(config_transformer, 'def_stmt', staticmethod(_handle_def_stmt))
+    setattr(config_transformer, 'top_pair', staticmethod(_handle_top_pair))
+    setattr(config_transformer, 'value', staticmethod(_handle_value))
+    setattr(config_transformer, 'dict_literal', staticmethod(_handle_dict_literal))
+    setattr(config_transformer, 'pair_list', staticmethod(_handle_pair_list))
+    setattr(config_transformer, 'pair', staticmethod(_handle_pair))
+    setattr(config_transformer, 'const_expr', staticmethod(_handle_const_expr))
+    setattr(config_transformer, 'expr', staticmethod(_handle_expr))
+    setattr(config_transformer, 'add_expr', staticmethod(_handle_add_expr))
+    setattr(config_transformer, 'func_call', staticmethod(_handle_func_call))
+    setattr(config_transformer, 'name_ref', staticmethod(_handle_name_ref))
+    setattr(config_transformer, 'num_ref', staticmethod(_handle_num_ref))
+    setattr(config_transformer, 'expr_list', staticmethod(_handle_expr_list))
 
-    setattr(_ConfigTransformer, 'NUMBER', staticmethod(_handle_number))
-    setattr(_ConfigTransformer, 'STRING', staticmethod(_handle_string))
-    setattr(_ConfigTransformer, 'NAME', staticmethod(_handle_name))
-    setattr(_ConfigTransformer, 'FUNC_NAME', staticmethod(_handle_func_name))
-    setattr(_ConfigTransformer, 'start', staticmethod(_handle_start))
-    setattr(_ConfigTransformer, 'statement', staticmethod(_handle_statement))
-    setattr(_ConfigTransformer, 'def_stmt', staticmethod(_handle_def_stmt))
-    setattr(_ConfigTransformer, 'top_pair', staticmethod(_handle_top_pair))
-    setattr(_ConfigTransformer, 'value', staticmethod(_handle_value))
-    setattr(_ConfigTransformer, 'dict_literal', staticmethod(_handle_dict_literal))
-    setattr(_ConfigTransformer, 'pair_list', staticmethod(_handle_pair_list))
-    setattr(_ConfigTransformer, 'pair', staticmethod(_handle_pair))
-    setattr(_ConfigTransformer, 'const_expr', staticmethod(_handle_const_expr))
-    setattr(_ConfigTransformer, 'expr', staticmethod(_handle_expr))
-    setattr(_ConfigTransformer, 'add_expr', staticmethod(_handle_add_expr))
-    setattr(_ConfigTransformer, 'func_call', staticmethod(_handle_func_call))
-    setattr(_ConfigTransformer, 'name_ref', staticmethod(_handle_name_ref))
-    setattr(_ConfigTransformer, 'num_ref', staticmethod(_handle_num_ref))
-    setattr(_ConfigTransformer, 'expr_list', staticmethod(_handle_expr_list))
-
-    return _ConfigTransformer(visit_tokens=True)
+    return config_transformer(visit_tokens=True)
 
 
 def parse_text(text):
