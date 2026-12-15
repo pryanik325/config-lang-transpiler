@@ -10,3 +10,7 @@ build/
 *.egg
 .mypy_cache/
 .tox/
+.idea/
+.vscode/
+*.swp
+*.swo
